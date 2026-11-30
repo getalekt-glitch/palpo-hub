@@ -18,6 +18,8 @@
 <meta property="og:image" content="https://palpo.org/og-image.jpg">
 <meta property="og:url" content="https://palpo.org/minsk.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Руки массажиста · palpo.org">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://palpo.org/minsk.html">
 <style>
@@ -595,7 +597,7 @@ a[href^="tel:"], .phone { font-variant-numeric: lining-nums; }
    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-   ym(112520327, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+   ym(112520327, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:false});
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/112520327" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
@@ -1041,6 +1043,146 @@ footer.pn-foot{display:block;max-width:none;width:auto}
 })();
 </script>
 
+
+
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9e0cfa89fa9b44378ab3443a1d1e8e7e"}'></script>
+
+
+<!-- цели Метрики -->
+<script>
+(function () {
+  function goal(name) {
+    if (typeof window.ym === 'function') { window.ym(112520327, 'reachGoal', name); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) goal('call_click');
+    else if (h.indexOf('viber:') === 0) goal('viber_click');
+    else if (h.indexOf('Lighthouse_massage_music') > -1) goal('channel_click');
+    else if (h.indexOf('t.me/') > -1 || h.indexOf('telegram.me/') > -1) goal('tg_click');
+  }, true);
+
+  /* v2.12: копирование вопросов массажисту */
+  var mb = document.getElementById('memo-copy'), ml = document.getElementById('memo-list');
+  if (mb && ml) {
+    var items = ml.querySelectorAll('li'), lines = ['Что спросить у массажиста, прежде чем звать домой'];
+    for (var i = 0; i < items.length; i++) lines.push((i + 1) + '. ' + items[i].textContent.trim());
+    var text = lines.join('\n');
+    var ok = function () {
+      mb.classList.add('done'); mb.textContent = 'Скопировано';
+      goal('memo_copy');
+      setTimeout(function () { mb.classList.remove('done'); mb.textContent = 'Скопировать вопросы'; }, 2500);
+    };
+    var old = function () {
+      var t = document.createElement('textarea'); t.value = text;
+      t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.top = '-1000px';
+      document.body.appendChild(t); t.select();
+      try { if (document.execCommand('copy')) ok(); } catch (e) {}
+      document.body.removeChild(t);
+    };
+    mb.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old);
+      else old();
+    });
+  }
+
+  var fired = false;
+  window.addEventListener('scroll', function () {
+    if (fired) return;
+    var d = document.documentElement;
+    if (window.scrollY + window.innerHeight >= d.scrollHeight - 120) { fired = true; goal('scroll_end'); }
+  }, { passive: true });
+})();
+</script>
+<script>
+/* v2.8: проявление блоков и кот, который спит только пока его видно */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rv = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) { for (var i = 0; i < rv.length; i++) rv[i].classList.add('in'); }
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.08 });
+    for (var j = 0; j < rv.length; j++) io.observe(rv[j]);
+  }
+  var kot = document.querySelector('.kot');
+  if (kot && !reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { kot.classList.toggle('on', es[0].isIntersecting); }, { threshold: 0.3 }).observe(kot);
+  }
+})();
+</script>
+<script>
+/* v2.16: витрина — плавная смена кадров, полоски, свайп, без скачивания */
+(function () {
+  var box = document.getElementById('vitrina');
+  if (!box) return;
+  var figs = box.querySelectorAll('figure'), bars = box.querySelector('.vitrina-bars');
+  var n = figs.length, cur = 0, T = 6000, timer = null, seen = false, hold = 0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  box.style.setProperty('--t', T + 'ms');
+  function load(i) {
+    var im = figs[i] && figs[i].querySelector('img');
+    if (im && im.getAttribute('data-src')) {
+      if (im.getAttribute('data-srcset')) im.setAttribute('srcset', im.getAttribute('data-srcset'));
+      im.src = im.getAttribute('data-src');
+      im.removeAttribute('data-src'); im.removeAttribute('data-srcset');
+    }
+  }
+  for (var i = 0; i < n; i++) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Кадр ' + (i + 1) + ': ' + figs[i].querySelector('figcaption').textContent);
+    b.innerHTML = '<span><i></i></span>';
+    (function (k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, true); }); })(i);
+    bars.appendChild(b);
+  }
+  var btns = bars.querySelectorAll('button');
+  function paint() {
+    for (var j = 0; j < n; j++) {
+      figs[j].classList.toggle('on', j === cur);
+      btns[j].classList.toggle('done', j < cur);
+      btns[j].classList.remove('on');
+    }
+    void btns[cur].offsetWidth; btns[cur].classList.add('on');
+    load((cur + 1) % n);
+  }
+  function go(k, byHand) {
+    cur = (k + n) % n; load(cur);
+    var im = figs[cur].querySelector('img');
+    if (im) { im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; }
+    paint();
+    if (byHand) hold = Date.now() + 12000;
+    plan();
+  }
+  function plan() {
+    clearTimeout(timer);
+    if (!seen || document.hidden) { box.classList.add('paused'); return; }
+    var wait = Math.max(T, hold - Date.now());
+    box.classList.toggle('paused', hold > Date.now());
+    timer = setTimeout(function () { hold = 0; go(cur + 1, false); }, wait);
+  }
+  box.querySelector('.vitrina-shield').addEventListener('click', function () { if (moved) { moved = false; return; } go(cur + 1, true); });
+  var x0 = null, moved = false;
+  box.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+  box.addEventListener('pointerup', function (e) {
+    if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { moved = true; go(cur + (dx < 0 ? 1 : -1), true); }
+  });
+  box.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  document.addEventListener('visibilitychange', plan);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      seen = es[0].isIntersecting;
+      if (seen) load(1);
+      plan();
+    }, { threshold: 0.35 }).observe(box);
+  } else { seen = true; }
+  if (reduce) T = 8000;
+  paint(); plan();
+})();
+</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1059,7 +1201,8 @@ footer.pn-foot{display:block;max-width:none;width:auto}
         "https://www.pinterest.com/0gz4fxak0pr4kelvn9vx9odl4svjwc/",
         "https://www.youtube.com/playlist?list=PL7ddbSzpKWQN-wiGbr2l6Lj6TnHCayPGN",
         "https://www.threads.com/@aleksei_massage_minsk",
-        "https://www.instagram.com/aleksei_massage_minsk/"
+        "https://www.instagram.com/aleksei_massage_minsk/",
+        "https://www.tiktok.com/@aleksei_massage_minsk"
       ]
     },
     {
@@ -1074,6 +1217,7 @@ footer.pn-foot{display:block;max-width:none;width:auto}
         "Массаж на дому Колодищи"
       ],
       "url": "https://palpo.org/minsk.html",
+      "dateModified": "2026-11-30",
       "image": [
         "https://palpo.org/og-image.jpg",
         "https://palpo.org/minsk-vitrina-stopy-1-1200.webp",
@@ -1121,11 +1265,6 @@ footer.pn-foot{display:block;max-width:none;width:auto}
         "addressRegion": "Минская область",
         "addressCountry": "BY"
       },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 53.951267,
-        "longitude": 27.793399
-      },
       "areaServed": [
         {
           "@type": "City",
@@ -1165,67 +1304,7 @@ footer.pn-foot{display:block;max-width:none;width:auto}
         },
         {
           "@type": "Place",
-          "name": "Юхновка"
-        },
-        {
-          "@type": "Place",
-          "name": "Городище"
-        },
-        {
-          "@type": "Place",
-          "name": "Слобода"
-        },
-        {
-          "@type": "Place",
-          "name": "Сосновая"
-        },
-        {
-          "@type": "Place",
-          "name": "Сосны"
-        },
-        {
-          "@type": "Place",
-          "name": "Раубичи"
-        },
-        {
-          "@type": "Place",
-          "name": "Острошицкий Городок"
-        },
-        {
-          "@type": "Place",
           "name": "Околица"
-        },
-        {
-          "@type": "Place",
-          "name": "Марьяливо"
-        },
-        {
-          "@type": "Place",
-          "name": "Сухорукие"
-        },
-        {
-          "@type": "Place",
-          "name": "Старина"
-        },
-        {
-          "@type": "Place",
-          "name": "Глебковичи"
-        },
-        {
-          "@type": "Place",
-          "name": "Колодищанский сельсовет"
-        },
-        {
-          "@type": "Place",
-          "name": "Ждановичи"
-        },
-        {
-          "@type": "Place",
-          "name": "Ратомка"
-        },
-        {
-          "@type": "Place",
-          "name": "Тарасово"
         },
         {
           "@type": "Place",
@@ -1233,22 +1312,9 @@ footer.pn-foot{display:block;max-width:none;width:auto}
         },
         {
           "@type": "Place",
-          "name": "Смолевичи"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Минский район"
+          "name": "Колодищанский сельсовет"
         }
       ],
-      "serviceArea": {
-        "@type": "GeoCircle",
-        "geoMidpoint": {
-          "@type": "GeoCoordinates",
-          "latitude": 53.951267,
-          "longitude": 27.793399
-        },
-        "geoRadius": "25000"
-      },
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -1346,7 +1412,9 @@ footer.pn-foot{display:block;max-width:none;width:auto}
         "https://t.me/Lighthouse_massage_music",
         "https://www.threads.com/@aleksei_massage_minsk",
         "https://www.instagram.com/aleksei_massage_minsk/",
-        "https://www.tiktok.com/@aleksei_massage_minsk"
+        "https://www.tiktok.com/@aleksei_massage_minsk",
+        "https://www.pinterest.com/aleksei_massage_minsk/",
+        "https://www.youtube.com/playlist?list=PL7ddbSzpKWQN-wiGbr2l6Lj6TnHCayPGN"
       ],
       "description": "Массажист с выездом на дом по Минску, Колодищам и Минскому району. Приезжает со своим складным столом, косметикой и одноразовым бельём. Кабинет в Колодищах, ул. Волмянский Шлях, 8."
     },
@@ -1904,144 +1972,6 @@ footer.pn-foot{display:block;max-width:none;width:auto}
     }
   ]
 }
-</script>
-
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9e0cfa89fa9b44378ab3443a1d1e8e7e"}'></script>
-
-
-<!-- цели Метрики -->
-<script>
-(function () {
-  function goal(name) {
-    if (typeof window.ym === 'function') { window.ym(112520327, 'reachGoal', name); }
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a) return;
-    var h = a.getAttribute('href') || '';
-    if (h.indexOf('tel:') === 0) goal('call_click');
-    else if (h.indexOf('viber:') === 0) goal('viber_click');
-    else if (h.indexOf('Lighthouse_massage_music') > -1) goal('channel_click');
-    else if (h.indexOf('t.me/') > -1 || h.indexOf('telegram.me/') > -1) goal('tg_click');
-  }, true);
-
-  /* v2.12: копирование вопросов массажисту */
-  var mb = document.getElementById('memo-copy'), ml = document.getElementById('memo-list');
-  if (mb && ml) {
-    var items = ml.querySelectorAll('li'), lines = ['Что спросить у массажиста, прежде чем звать домой'];
-    for (var i = 0; i < items.length; i++) lines.push((i + 1) + '. ' + items[i].textContent.trim());
-    var text = lines.join('\n');
-    var ok = function () {
-      mb.classList.add('done'); mb.textContent = 'Скопировано';
-      goal('memo_copy');
-      setTimeout(function () { mb.classList.remove('done'); mb.textContent = 'Скопировать вопросы'; }, 2500);
-    };
-    var old = function () {
-      var t = document.createElement('textarea'); t.value = text;
-      t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.top = '-1000px';
-      document.body.appendChild(t); t.select();
-      try { if (document.execCommand('copy')) ok(); } catch (e) {}
-      document.body.removeChild(t);
-    };
-    mb.addEventListener('click', function () {
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old);
-      else old();
-    });
-  }
-
-  var fired = false;
-  window.addEventListener('scroll', function () {
-    if (fired) return;
-    var d = document.documentElement;
-    if (window.scrollY + window.innerHeight >= d.scrollHeight - 120) { fired = true; goal('scroll_end'); }
-  }, { passive: true });
-})();
-</script>
-<script>
-/* v2.8: проявление блоков и кот, который спит только пока его видно */
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var rv = document.querySelectorAll('.rv');
-  if (reduce || !('IntersectionObserver' in window)) { for (var i = 0; i < rv.length; i++) rv[i].classList.add('in'); }
-  else {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.08 });
-    for (var j = 0; j < rv.length; j++) io.observe(rv[j]);
-  }
-  var kot = document.querySelector('.kot');
-  if (kot && !reduce && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { kot.classList.toggle('on', es[0].isIntersecting); }, { threshold: 0.3 }).observe(kot);
-  }
-})();
-</script>
-<script>
-/* v2.16: витрина — плавная смена кадров, полоски, свайп, без скачивания */
-(function () {
-  var box = document.getElementById('vitrina');
-  if (!box) return;
-  var figs = box.querySelectorAll('figure'), bars = box.querySelector('.vitrina-bars');
-  var n = figs.length, cur = 0, T = 6000, timer = null, seen = false, hold = 0;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  box.style.setProperty('--t', T + 'ms');
-  function load(i) {
-    var im = figs[i] && figs[i].querySelector('img');
-    if (im && im.getAttribute('data-src')) {
-      if (im.getAttribute('data-srcset')) im.setAttribute('srcset', im.getAttribute('data-srcset'));
-      im.src = im.getAttribute('data-src');
-      im.removeAttribute('data-src'); im.removeAttribute('data-srcset');
-    }
-  }
-  for (var i = 0; i < n; i++) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', 'Кадр ' + (i + 1) + ': ' + figs[i].querySelector('figcaption').textContent);
-    b.innerHTML = '<span><i></i></span>';
-    (function (k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, true); }); })(i);
-    bars.appendChild(b);
-  }
-  var btns = bars.querySelectorAll('button');
-  function paint() {
-    for (var j = 0; j < n; j++) {
-      figs[j].classList.toggle('on', j === cur);
-      btns[j].classList.toggle('done', j < cur);
-      btns[j].classList.remove('on');
-    }
-    void btns[cur].offsetWidth; btns[cur].classList.add('on');
-    load((cur + 1) % n);
-  }
-  function go(k, byHand) {
-    cur = (k + n) % n; load(cur);
-    var im = figs[cur].querySelector('img');
-    if (im) { im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; }
-    paint();
-    if (byHand) hold = Date.now() + 12000;
-    plan();
-  }
-  function plan() {
-    clearTimeout(timer);
-    if (!seen || document.hidden) { box.classList.add('paused'); return; }
-    var wait = Math.max(T, hold - Date.now());
-    box.classList.toggle('paused', hold > Date.now());
-    timer = setTimeout(function () { hold = 0; go(cur + 1, false); }, wait);
-  }
-  box.querySelector('.vitrina-shield').addEventListener('click', function () { if (moved) { moved = false; return; } go(cur + 1, true); });
-  var x0 = null, moved = false;
-  box.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
-  box.addEventListener('pointerup', function (e) {
-    if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) { moved = true; go(cur + (dx < 0 ? 1 : -1), true); }
-  });
-  box.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  box.addEventListener('dragstart', function (e) { e.preventDefault(); });
-  document.addEventListener('visibilitychange', plan);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      seen = es[0].isIntersecting;
-      if (seen) load(1);
-      plan();
-    }, { threshold: 0.35 }).observe(box);
-  } else { seen = true; }
-  if (reduce) T = 8000;
-  paint(); plan();
-})();
 </script>
 </body>
 </html>
