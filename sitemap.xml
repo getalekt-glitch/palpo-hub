@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://palpo.org/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palpo.org/"/>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://palpo.org/en.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palpo.org/"/>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://palpo.org/minsk.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://palpo.org/minsk-vitrina-stopy-1-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/minsk-vitrina-spina-1-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/minsk-vitrina-litso-1200.webp</image:loc></image:image>
@@ -59,11 +59,11 @@
   </url>
   <url>
     <loc>https://palpo.org/polka.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://palpo.org/humor.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
 
     <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/humor.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/en-humor.html"/>
@@ -110,7 +110,7 @@
   </url>
   <url>
     <loc>https://palpo.org/biomechanics.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://palpo.org/plate-00-frontispiece-modern.webp</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/modules-bg.jpg</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/plate-01-neck-nuchal.webp</image:loc></image:image>
@@ -133,7 +133,7 @@
   </url>
   <url>
     <loc>https://palpo.org/en-humor.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
 
     <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/humor.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/en-humor.html"/>
@@ -164,7 +164,10 @@
   </url>
   <url>
     <loc>https://palpo.org/atmosphere.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/atmosfera.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/atmosphere.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palpo.org/atmosphere.html"/>
     <image:image><image:loc>https://palpo.org/cozy-pink-winter-knit-scarf-frost-iphone-wallpaper-4k.jpg</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/vintage-winter-cognac-leather-gloves-evening-wallpaper-4k.jpg</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/snowflake-on-skin-cozy-knit-winter-wallpaper-4k.jpg</image:loc></image:image>
@@ -219,7 +222,10 @@
   </url>
   <url>
     <loc>https://palpo.org/atmosfera.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/atmosfera.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/atmosphere.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palpo.org/atmosphere.html"/>
     <image:image><image:loc>https://palpo.org/cozy-pink-winter-knit-scarf-frost-iphone-wallpaper-4k.jpg</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/vintage-winter-cognac-leather-gloves-evening-wallpaper-4k.jpg</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/snowflake-on-skin-cozy-knit-winter-wallpaper-4k.jpg</image:loc></image:image>
@@ -275,7 +281,7 @@
   </url>
   <url>
     <loc>https://palpo.org/zapiski.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image>
       <image:loc>https://palpo.org/palpo-1845-razminka-na-divane-1.jpg</image:loc>
     </image:image>
