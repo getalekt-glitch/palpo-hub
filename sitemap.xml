@@ -333,4 +333,11 @@
       <image:loc>https://palpo.org/zapiski-1826-tut-rabotaete-ne-vy.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://palpo.org/arhiv.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://palpo.org/body-weather.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/your-back.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/propala-osanka.png</image:loc></image:image>
+  </url>
 </urlset>
