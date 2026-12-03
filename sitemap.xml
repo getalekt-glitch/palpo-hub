@@ -283,7 +283,10 @@
   </url>
   <url>
     <loc>https://palpo.org/zapiski.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://palpo.org/palpo-1856-nedopisanny-otvet.png</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://palpo.org/palpo-1845-razminka-na-divane-1.jpg</image:loc>
     </image:image>
