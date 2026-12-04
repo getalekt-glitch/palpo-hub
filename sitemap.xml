@@ -38,6 +38,7 @@
     <image:image><image:loc>https://palpo.org/en-pin-0024-body-os-jaw-update.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/en-pin-0025-jacket-hanger-shoulders.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/en-pin-0026-warm-room-cold-fingers.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/en-pin-0007-stopwatch-hour.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://palpo.org/minsk.html</loc>
@@ -296,7 +297,10 @@
   </url>
   <url>
     <loc>https://palpo.org/zapiski.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <image:image>
+      <image:loc>https://palpo.org/zapiski-pnk-0002-ladoni.png</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://palpo.org/palpo-1856-nedopisanny-otvet.png</image:loc>
     </image:image>
