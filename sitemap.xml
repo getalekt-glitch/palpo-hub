@@ -42,7 +42,8 @@
   </url>
   <url>
     <loc>https://palpo.org/minsk.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://palpo.org/minsk-pnk-0030-tablichka-pereryv-dobree.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/80-palpo-plechi-massazh-spiny-minsk.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/81-palpo-poyasnica-na-stule-massazh-minsk.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/82-palpo-stopy-posle-dnya-massazh-minsk.png</image:loc></image:image>
@@ -297,7 +298,10 @@
   </url>
   <url>
     <loc>https://palpo.org/zapiski.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <image:image>
+      <image:loc>https://palpo.org/zapiski-pnk-0029-dnevnik-zamechanie-krasnoy-ruchkoy.png</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://palpo.org/zapiski-1857-karmannyj-perevodchik-infografika.png</image:loc>
     </image:image>
