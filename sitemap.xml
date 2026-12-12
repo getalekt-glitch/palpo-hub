@@ -42,7 +42,9 @@
   </url>
   <url>
     <loc>https://palpo.org/minsk.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <image:image><image:loc>https://palpo.org/minsk-pnk-0035-pismo-dedu-morozu.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/minsk-pnk-0038-tablo-kolodishchi.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/minsk-pnk-0032-krossvord-kolodishchi.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/minsk-pnk-0030-tablichka-pereryv-dobree.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/80-palpo-plechi-massazh-spiny-minsk.png</image:loc></image:image>
@@ -79,11 +81,12 @@
   </url>
   <url>
     <loc>https://palpo.org/humor.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
 
     <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/humor.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/en-humor.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palpo.org/humor.html"/>
+    <image:image><image:loc>https://palpo.org/humor-pnk-0033-instrukciya-spina.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/humor-pnk-0031-ucenka-spina-ofisnaya.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/mem-akciya-kupi-tretiy.jpg</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/mem-before-after-massage.jpg</image:loc></image:image>
@@ -300,7 +303,16 @@
   </url>
   <url>
     <loc>https://palpo.org/zapiski.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <image:image>
+      <image:loc>https://palpo.org/zapiski-pnk-0034-kinobilet-fantastika.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://palpo.org/zapiski-pnk-0036-talon-ochered.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://palpo.org/zapiski-pnk-0037-pravila-kabineta.png</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://palpo.org/zapiski-pnk-0029-dnevnik-zamechanie-krasnoy-ruchkoy.png</image:loc>
     </image:image>
