@@ -4,11 +4,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://palpo.org/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palpo.org/"/>
 
+    <image:image><image:loc>https://palpo.org/telo-pnk-0040-korobka-hrupkoe.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/kalendar-oktyabr-2026-ru-light.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/kalendar-oktyabr-2026-ru-dark.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/kalendar-noyabr-2026-ru-light.png</image:loc></image:image>
@@ -42,7 +43,9 @@
   </url>
   <url>
     <loc>https://palpo.org/minsk.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://palpo.org/minsk-pnk-0045-konvert-sebe-ne-ostalos.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/minsk-pnk-0046-otkrytka-chas-massazha.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/minsk-pnk-0035-pismo-dedu-morozu.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/minsk-pnk-0038-tablo-kolodishchi.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/minsk-pnk-0032-krossvord-kolodishchi.png</image:loc></image:image>
@@ -81,11 +84,13 @@
   </url>
   <url>
     <loc>https://palpo.org/humor.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-16</lastmod>
 
     <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/humor.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/en-humor.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palpo.org/humor.html"/>
+    <image:image><image:loc>https://palpo.org/humor-pnk-0041-lampochka-spina.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/humor-pnk-0044-tyubik-spina.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/humor-pnk-0033-instrukciya-spina.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/humor-pnk-0031-ucenka-spina-ofisnaya.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/mem-akciya-kupi-tretiy.jpg</image:loc></image:image>
@@ -131,7 +136,8 @@
   </url>
   <url>
     <loc>https://palpo.org/biomechanics.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://palpo.org/anatomy-pnk-0043-liniya-spina.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/plate-00-frontispiece-modern.webp</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/modules-bg.jpg</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/plate-01-neck-nuchal.webp</image:loc></image:image>
@@ -303,7 +309,13 @@
   </url>
   <url>
     <loc>https://palpo.org/zapiski.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://palpo.org/zapiski-pnk-0042-lotereya-samo-projdet.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://palpo.org/zapiski-pnk-0047-birka-peregruz.png</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://palpo.org/zapiski-pnk-0034-kinobilet-fantastika.png</image:loc>
     </image:image>
