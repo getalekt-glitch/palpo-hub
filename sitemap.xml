@@ -4,11 +4,19 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://palpo.org/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palpo.org/"/>
 
+    <image:image><image:loc>https://palpo.org/telo-pnk-0054-ekran-vniz.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/telo-pnk-0055-teploe-kasanie.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/telo-pnk-0056-botinki-tyazhelye.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/telo-pnk-0057-ladoni-ne-otdyhali.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/telo-pnk-0058-myagkiy-divan.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/telo-pnk-0059-20000-vdohov.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/telo-pnk-0060-ruki-merznyt.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/telo-pnk-0061-spisok-na-yanvar.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/telo-pnk-0040-korobka-hrupkoe.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/kalendar-oktyabr-2026-ru-light.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/kalendar-oktyabr-2026-ru-dark.png</image:loc></image:image>
