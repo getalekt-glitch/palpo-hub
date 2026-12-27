@@ -133,7 +133,7 @@
   </url>
   <url>
     <loc>https://palpo.org/minsk.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://palpo.org/palpo-01-massazh-shei-plech-minsk-kolodishchi.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/palpo-02-massazh-stop-svod-stopy-minsk-kolodishchi.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/palpo-03-massazh-ladoni-kisti-minsk-kolodishchi.png</image:loc></image:image>
@@ -511,5 +511,9 @@
     <image:image><image:loc>https://palpo.org/snow-globe-on-the-sill.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/birthday-card.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/jubilee-card.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://palpo.org/privacy.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>

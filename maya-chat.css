@@ -1,0 +1,57 @@
+#maya-chat{position:fixed;right:20px;bottom:20px;z-index:110;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:400;font-size:14px;line-height:1.4;color:#3F2C15;text-align:left}
+#maya-chat *,#maya-chat *::before,#maya-chat *::after{box-sizing:border-box}
+#maya-chat [hidden]{display:none!important}
+#maya-chat.maya-avoid{visibility:hidden;pointer-events:none}
+#maya-chat img{display:block;width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover}
+#maya-chat button,#maya-chat textarea{font-family:inherit}
+#maya-chat :focus-visible{outline:2px solid #8F5F36;outline-offset:2px}
+#maya-chat .maya-launch{display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border:1px solid #C8B595;border-radius:999px;background:#FFFDFA;color:#3F2C15;box-shadow:0 6px 22px rgba(63,44,21,.16);cursor:pointer;font-size:15px;font-weight:400;line-height:1.2}
+#maya-chat .maya-panel{display:flex;flex-direction:column;width:380px;max-width:calc(100vw - 24px);height:min(680px,calc(100vh - 40px));height:min(680px,calc(100dvh - 40px));overflow:hidden;background:#FFFDFA;border:1px solid #E6D9C0;border-radius:18px;box-shadow:0 14px 40px rgba(63,44,21,.18)}
+#maya-chat .maya-head{display:flex;gap:12px;align-items:center;padding:10px 12px 10px 14px;background:#F5EEE3;border-bottom:1px solid #E6D9C0;flex:none}
+#maya-chat .maya-title{flex:1;min-width:0}
+#maya-chat .maya-name{font:500 1.45rem/1.1 'Cormorant Garamond',Georgia,serif}
+#maya-chat .maya-role{font-size:.75rem;color:#6B5E40;margin-top:3px}
+#maya-chat .maya-close{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#6B5E40;font-size:26px;line-height:1;cursor:pointer;flex:none}
+#maya-chat .maya-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px}
+#maya-chat .maya-log{display:grid;gap:10px}
+#maya-chat .maya-msg{max-width:92%;padding:9px 12px;border-radius:4px 14px 14px 14px;background:#F5EEE3;color:#3A2D1C;font-size:.88rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;justify-self:start}
+#maya-chat .maya-user{justify-self:end;background:#3F2C15;color:#FBF9F5;border-radius:14px 14px 4px 14px}
+#maya-chat .maya-notice{max-width:100%;background:#FBF9F5;border:1px solid #E6D9C0;border-radius:12px}
+#maya-chat .maya-status{margin-top:10px;color:#6B5E40;font-size:.8rem}
+#maya-chat .maya-status:empty{display:none}
+#maya-chat .maya-bottom{flex:none;max-height:68%;overflow-y:auto;overscroll-behavior:contain;padding:10px 14px 12px;border-top:1px solid #E6D9C0;background:#FFFDFA;display:grid;gap:8px}
+#maya-chat .maya-note{font-size:.76rem;line-height:1.4;color:#6B5E40}
+#maya-chat .maya-consent{display:flex;align-items:flex-start;gap:9px;font-size:.78rem;line-height:1.4;color:#3A2D1C;cursor:pointer}
+#maya-chat .maya-consent input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#3F2C15}
+#maya-chat a{color:#3F2C15;text-decoration:underline;text-underline-offset:2px}
+#maya-chat .maya-turnstile{display:flex;justify-content:center;max-width:100%}
+#maya-chat .maya-turnstile:empty{display:none}
+#maya-chat .maya-form{display:flex;gap:8px;align-items:flex-end}
+#maya-chat textarea{display:block;flex:1;min-width:0;height:44px;max-height:88px;resize:none;padding:10px 12px;border:1px solid #C8B595;border-radius:14px;background:#FFFDFA;color:#3F2C15;font-size:16px;line-height:1.3}
+#maya-chat .maya-send{min-height:44px;padding:9px 14px;border:1px solid #3F2C15;border-radius:999px;background:#3F2C15;color:#FBF9F5;font-size:.84rem;cursor:pointer;white-space:nowrap}
+#maya-chat .maya-send:disabled{opacity:.45;cursor:default}
+#maya-chat .maya-telegram{display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 10px;border:1px solid #C8B595;border-radius:999px;background:#FBF9F5;text-align:center;text-decoration:none;font-size:.8rem}
+@media(max-width:640px){
+ #maya-chat{right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ #maya-chat.maya-left{right:auto;left:12px}
+ #maya-chat .maya-launch{padding:3px;border-radius:50%}
+ #maya-chat .maya-launch img{width:48px;height:48px}
+ #maya-chat .maya-launch span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ #maya-chat.maya-open{left:10px;right:10px}
+ #maya-chat .maya-panel{width:100%;max-width:none;height:min(680px,calc(100dvh - 184px));border-radius:16px}
+ #maya-chat .maya-head{padding:8px 10px 8px 12px;gap:10px}
+ #maya-chat .maya-head img{width:36px;height:36px}
+ #maya-chat .maya-body{padding:10px 12px}
+ #maya-chat .maya-bottom{padding:8px 12px 10px;gap:6px}
+}
+@media(max-height:600px){
+ #maya-chat .maya-panel{overflow-y:auto}
+ #maya-chat .maya-body{flex:none;min-height:100px;overflow:visible}
+ #maya-chat .maya-bottom{max-height:none;overflow:visible}
+}
+@media print{#maya-chat{display:none}}
+
+#maya-chat .maya-panel.maya-compact{overflow-y:auto;overscroll-behavior:contain}
+#maya-chat .maya-compact .maya-head{position:sticky;top:0;z-index:1}
+#maya-chat .maya-compact .maya-body{flex:none;min-height:110px;max-height:240px}
+#maya-chat .maya-compact .maya-bottom{max-height:none;overflow:visible}
