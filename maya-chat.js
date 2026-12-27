@@ -458,10 +458,12 @@
     });
   });
   function resizeInput() {
-    input.style.height = '44px';
-    if (input.value) input.style.height = Math.min(88, Math.max(44, input.scrollHeight + 2)) + 'px';
+    input.style.height = '50px';
+    if (input.value) input.style.height = Math.min(112, Math.max(50, input.scrollHeight + 2)) + 'px';
   }
-  input.addEventListener('input', function () { resizeInput(); update(); });
+  input.addEventListener('input', function () { resizeInput(); update(); revealInput(); });
+  input.addEventListener('focus', schedule);
+  input.addEventListener('blur', schedule);
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !mobile.matches) {
       e.preventDefault();
@@ -487,31 +489,51 @@
     schedule();
   });
 
-  function overlap(a, b, gap) {
-    gap = gap || 0;
-    return a.left < b.right + gap && a.right > b.left - gap &&
-      a.top < b.bottom + gap && a.bottom > b.top - gap;
+  var coarse = window.matchMedia('(pointer: coarse)');
+  var fullViewHeight = Math.max(window.innerHeight, window.visualViewport ? window.visualViewport.height : 0);
+  var fullViewWidth = window.innerWidth;
+
+  var lastKeyboardLayout = '';
+  function revealInput() {
+    if (panel.hidden || !root.classList.contains('maya-keyboard')) return;
+    var pr = panel.getBoundingClientRect();
+    var fr = form.getBoundingClientRect();
+    var delta = 0;
+    if (fr.bottom > pr.bottom - 6) delta = fr.bottom - (pr.bottom - 6);
+    else if (fr.top < pr.top + 6) delta = fr.top - (pr.top + 6);
+    if (delta) panel.scrollTop += delta;
   }
-  function contacts() {
-    var result = [];
-    var nodes = document.querySelectorAll('a[href^="tel:"], a[href^="viber:"], a[href*="t.me/aleksei_massage_minsk"], .actions .btn, .sticky a');
-    for (var i = 0; i < nodes.length; i++) {
-      var n = nodes[i];
-      if (root.contains(n)) continue;
-      var r = n.getBoundingClientRect();
-      if (r.width && r.height && r.bottom > 0 && r.top < window.innerHeight &&
-          r.right > 0 && r.left < window.innerWidth) result.push(r);
-    }
-    return result;
-  }
+
   function layout() {
     frame = 0;
-    root.classList.remove('maya-avoid', 'maya-left');
+    root.style.top = '';
     root.style.bottom = '';
     panel.style.height = '';
     var vv = window.visualViewport;
     var viewTop = vv ? vv.offsetTop : 0;
-    var viewBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    var viewHeight = vv ? vv.height : window.innerHeight;
+    var viewBottom = viewTop + viewHeight;
+    if (Math.abs(window.innerWidth - fullViewWidth) > 80) {
+      fullViewWidth = window.innerWidth;
+      fullViewHeight = Math.max(window.innerHeight, viewHeight);
+    }
+    var focused = document.activeElement === input;
+    var wasKeyboard = root.classList.contains('maya-keyboard');
+    if (!focused && !wasKeyboard) fullViewHeight = Math.max(window.innerHeight, viewHeight);
+    else fullViewHeight = Math.max(fullViewHeight, window.innerHeight, viewHeight);
+
+    var keyboard = !panel.hidden && (mobile.matches || coarse.matches) &&
+      (focused || wasKeyboard) &&
+      (!vv || vv.scale < 1.1) && fullViewHeight - viewHeight > 120;
+    root.classList.toggle('maya-keyboard', keyboard);
+
+    if (keyboard) {
+      root.style.top = (viewTop + 6) + 'px';
+      root.style.bottom = 'auto';
+      panel.style.height = Math.max(120, viewHeight - 12) + 'px';
+      return;
+    }
+
     var bottomLimit = viewBottom;
     if (sticky && getComputedStyle(sticky).display !== 'none') {
       var sr = sticky.getBoundingClientRect();
@@ -519,47 +541,17 @@
     }
     var bottom = mobile.matches ? window.innerHeight - bottomLimit + 10 : 20;
     if (!mobile.matches && vv && vv.height < window.innerHeight) bottom += window.innerHeight - viewBottom;
-    root.style.bottom = Math.max(10, bottom) + 'px';
+    bottom = Math.max(10, bottom);
+    root.style.bottom = bottom + 'px';
     var topLimit = 10 + viewTop;
     if (header) {
       var hr = header.getBoundingClientRect();
-      if (hr.bottom > 0) topLimit = Math.max(topLimit, hr.bottom + 10);
+      if (hr.bottom > viewTop) topLimit = Math.max(topLimit, hr.bottom + 10);
     }
-    var list = contacts();
-
     if (!panel.hidden) {
       var available = window.innerHeight - bottom - topLimit;
-      var desired = Math.min(680, available);
-      panel.style.height = Math.max(180, desired) + 'px';
-      return;
+      panel.style.height = Math.max(180, Math.min(680, available)) + 'px';
     }
-
-    var lr = launch.getBoundingClientRect();
-    if (!list.some(function (r) { return overlap(lr, r, 6); })) return;
-    var width = lr.width, height = lr.height;
-    var positions = [];
-    var right = window.innerWidth - (mobile.matches ? 12 : 20);
-    var left = mobile.matches ? 12 : 20;
-    var base = window.innerHeight - bottom;
-    positions.push({ left: left, bottom: base, side: 'left' });
-    list.forEach(function (r) {
-      positions.push({ left: right - width, bottom: r.top - 10, side: 'right' });
-      positions.push({ left: left, bottom: r.top - 10, side: 'left' });
-    });
-    for (var i = 0; i < positions.length; i++) {
-      var p = positions[i];
-      var rect = { left: p.left, right: p.left + width, top: p.bottom - height, bottom: p.bottom };
-      if (rect.top < topLimit || rect.bottom > base + 1) continue;
-      if (!list.some(function (r) { return overlap(rect, r, 6); })) {
-        if (p.side === 'left') root.classList.add('maya-left');
-        if (p.side === 'left' && !mobile.matches) root.style.right = 'auto';
-        root.style.left = p.side === 'left' ? left + 'px' : '';
-        root.style.right = p.side === 'left' ? 'auto' : '';
-        root.style.bottom = (window.innerHeight - p.bottom) + 'px';
-        return;
-      }
-    }
-    root.classList.add('maya-avoid');
   }
   function schedule() {
     if (!frame) frame = window.requestAnimationFrame(runLayout);
@@ -569,6 +561,9 @@
     root.style.right = '';
     layout();
     panel.classList.toggle('maya-compact', !panel.hidden && panel.getBoundingClientRect().height < 500);
+    var keyboardLayout = root.classList.contains('maya-keyboard') ? root.style.top + ':' + panel.style.height : '';
+    if (keyboardLayout && keyboardLayout !== lastKeyboardLayout) revealInput();
+    lastKeyboardLayout = keyboardLayout;
   }
 
   function openPanel() {

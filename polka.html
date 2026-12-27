@@ -150,11 +150,26 @@ footer.pn-foot{display:block;max-width:none;width:auto}
 .pn-quiet{max-width:880px;margin:22px auto 0;display:grid;gap:10px;text-align:left;font-size:.95rem;line-height:1.45}
 .pn-quiet a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(168,114,68,.5)}
 .pn-quiet b{font-weight:500}
+/* 27.12.2026: понятное меню и акцент на массаж в Минске */
+.pn-links{align-items:center}
+.pn-links a.pn-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:5px 14px;border:1px solid #C8B595;border-radius:100px;background:#EFE2C9;color:#3F2C15;font-weight:500;line-height:1.3}
+.pn-links a.pn-cta:hover,.pn-links a.pn-cta[aria-current]{background:#E6D6B8;border-color:#A87244}
+@media (max-width:899px){
+ .pn-links{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:4px 10px}
+ .pn-links a{min-width:0;white-space:normal;overflow-wrap:normal;line-height:1.3}
+ .pn-links a.pn-cta{justify-self:start;max-width:100%;padding:5px 10px}
+}
+@media (max-width:359px){
+ .pn-nav{padding-left:12px;padding-right:12px}
+ .pn-links{font-size:.82rem;gap:4px 8px}
+ .pn-links a.pn-cta{padding-left:8px;padding-right:8px}
+}
 @media (prefers-reduced-motion:reduce){.pn-links a{transition:none}}
 </style>
+<link rel="stylesheet" href="/maya-chat.css">
 </head>
 <body>
-<header class="pn-head"><nav class="pn-nav" aria-label="Разделы сайта"><a class="pn-brand" href="/">Руки массажиста</a><div class="pn-links"><a href="/#atlas">Где вы замерли</a><a href="/biomechanics.html">Ткнуть пальцем</a><a href="/humor.html">Кто тоже врёт</a><a href="/minsk.html">Можно молчать</a></div><a class="pn-lang" href="en.html" hreflang="en" lang="en">EN</a></nav></header>
+<header class="pn-head"><nav class="pn-nav" aria-label="Разделы сайта"><a class="pn-brand" href="/">Руки массажиста</a><div class="pn-links"><a class="pn-cta" href="/minsk.html">Массаж в Минске</a><a href="/#atlas">Гимнастика за минуту</a><a href="/biomechanics.html">Атлас тела</a><a href="/humor.html">Открытки и мемы</a></div><a class="pn-lang" href="en.html" hreflang="en" lang="en">EN</a></nav></header>
 <main>
 
 
@@ -222,5 +237,32 @@ footer.pn-foot{display:block;max-width:none;width:auto}
   }
 })();
 </script>
+<div id="maya-chat" hidden data-api="https://palpo-maya-worker.palpo-maya.workers.dev" data-sitekey="0x4AAAAAAHD9KaFKtZqMpZ5K">
+  <button class="maya-launch" id="maya-launch" type="button" aria-label="Майя - задать вопрос" aria-expanded="false" aria-controls="maya-panel"><img src="/maya-avatar-192.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Майя - задать вопрос</span></button>
+  <div class="maya-panel" id="maya-panel" role="dialog" aria-modal="false" aria-label="Чат с Майей" hidden>
+    <div class="maya-head"><img src="/maya-avatar-192.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><div class="maya-title"><div class="maya-name" id="maya-name">Майя</div><div class="maya-role">Администратор Palpo</div></div><button class="maya-close" id="maya-close" type="button" aria-label="Закрыть чат">×</button></div>
+    <div class="maya-body" id="maya-body">
+      <div class="maya-log" id="maya-log" role="log" aria-live="polite" aria-relevant="additions"><p class="maya-msg">Здравствуйте! Я Майя, администратор Palpo. Отвечу на вопросы о форматах массажа, ценах и записи.</p></div>
+      <div class="maya-starters" id="maya-starters">
+        <button type="button" data-maya-starter>Не знаю, какой формат выбрать - поможете?</button>
+        <button type="button" data-maya-starter>Что нужно подготовить к выезду домой?</button>
+        <button type="button" data-maya-starter>Сколько стоит сеанс и есть ли доплаты?</button>
+      </div>
+      <p class="maya-status" id="maya-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="maya-bottom">
+      <p class="maya-note" id="maya-note">Пожалуйста, не пишите в чат медицинские диагнозы и паспортные данные.</p>
+      <label class="maya-consent" for="maya-consent"><input type="checkbox" id="maya-consent"><span>Я даю согласие на обработку данных, которые отправлю в чат, в соответствии с <a href="/privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</span></label>
+      <p class="maya-accepted" id="maya-accepted" hidden>Согласие принято · <a href="/privacy.html" target="_blank" rel="noopener">Политика данных</a></p>
+      <div class="maya-turnstile" id="maya-turnstile"></div>
+      <form class="maya-form" id="maya-form">
+        <textarea id="maya-input" rows="1" maxlength="500" placeholder="Ваш вопрос Майе" aria-label="Ваш вопрос Майе" aria-describedby="maya-note"></textarea>
+        <button class="maya-send" id="maya-send" type="submit" disabled>Отправить</button>
+      </form>
+      <a class="maya-telegram" id="maya-telegram" href="https://t.me/palpo_admin" target="_blank" rel="noopener">Написать в Telegram (@palpo_admin)</a>
+    </div>
+  </div>
+</div>
+<script src="/maya-chat.js" defer></script>
 </body>
 </html>

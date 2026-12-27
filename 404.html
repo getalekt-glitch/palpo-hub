@@ -80,11 +80,25 @@ footer.pn-foot{display:block;max-width:none;width:auto}
 .pn-quiet{max-width:880px;margin:22px auto 0;display:grid;gap:10px;text-align:left;font-size:.95rem;line-height:1.45}
 .pn-quiet a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(168,114,68,.5)}
 .pn-quiet b{font-weight:500}
+/* 27.12.2026: понятное меню и акцент на массаж в Минске */
+.pn-links{align-items:center}
+.pn-links a.pn-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:5px 14px;border:1px solid #C8B595;border-radius:100px;background:#EFE2C9;color:#3F2C15;font-weight:500;line-height:1.3}
+.pn-links a.pn-cta:hover,.pn-links a.pn-cta[aria-current]{background:#E6D6B8;border-color:#A87244}
+@media (max-width:899px){
+ .pn-links{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:4px 10px}
+ .pn-links a{min-width:0;white-space:normal;overflow-wrap:normal;line-height:1.3}
+ .pn-links a.pn-cta{justify-self:start;max-width:100%;padding:5px 10px}
+}
+@media (max-width:359px){
+ .pn-nav{padding-left:12px;padding-right:12px}
+ .pn-links{font-size:.82rem;gap:4px 8px}
+ .pn-links a.pn-cta{padding-left:8px;padding-right:8px}
+}
 @media (prefers-reduced-motion:reduce){.pn-links a{transition:none}}
 </style>
 </head>
 <body>
-<header class="pn-head"><nav class="pn-nav" aria-label="Разделы сайта"><a class="pn-brand" href="/">Руки массажиста</a><div class="pn-links"><a href="/#atlas">Где вы замерли</a><a href="/biomechanics.html">Ткнуть пальцем</a><a href="/humor.html">Кто тоже врёт</a><a href="/minsk.html">Можно молчать</a></div><a class="pn-lang" href="en.html" hreflang="en" lang="en">EN</a></nav></header>
+<header class="pn-head"><nav class="pn-nav" aria-label="Разделы сайта"><a class="pn-brand" href="/">Руки массажиста</a><div class="pn-links"><a class="pn-cta" href="/minsk.html">Массаж в Минске</a><a href="/#atlas">Гимнастика за минуту</a><a href="/biomechanics.html">Атлас тела</a><a href="/humor.html">Открытки и мемы</a></div><a class="pn-lang" href="en.html" hreflang="en" lang="en">EN</a></nav></header>
 
   <div class="wrap">
     <span class="eyebrow">Руки массажиста</span>
