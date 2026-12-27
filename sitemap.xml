@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://palpo.org/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palpo.org/"/>
@@ -110,6 +110,9 @@
     <image:image><image:loc>https://palpo.org/kalendar-yanvar-2027-ru-dark.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/palpo-1845-sofa-stretch-foto-2x3.jpg</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/palpo-1845-sofa-stretch-illustration-3x4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/glaza-vrut-kozhe-test-kasaniya-zapyastya-palpo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/poyasnica-sdalas-v-ocheredi-razminka-spiny-palpo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/pervye-sto-metrov-tyazhelye-nogi-razminka-stop-palpo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://palpo.org/en.html</loc>
@@ -190,7 +193,7 @@
   </url>
   <url>
     <loc>https://palpo.org/humor.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
 
     <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/humor.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/en-humor.html"/>
@@ -243,6 +246,7 @@
     <image:image><image:loc>https://palpo.org/otkrytka-dlya-dvoih-nikuda-segodnya-ne-idem.jpg</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/otkrytka-dlya-dvoih-batarei-ne-spravlyayutsya.jpg</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/otkrytka-dlya-dvoih-ploho-govoryu-pro-lyubov.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/gostevoy-divan-v-tri-nochi-mem-pro-spinu-palpo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://palpo.org/biomechanics.html</loc>
