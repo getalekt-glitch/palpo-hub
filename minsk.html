@@ -1976,15 +1976,21 @@ footer.pn-foot{display:block;max-width:none;width:auto}
 </script>
 <div id="maya-chat" hidden data-api="https://palpo-maya-worker.palpo-maya.workers.dev" data-sitekey="0x4AAAAAAHD9KaFKtZqMpZ5K">
   <button class="maya-launch" id="maya-launch" type="button" aria-label="Майя - задать вопрос" aria-expanded="false" aria-controls="maya-panel"><img src="/maya-avatar-192.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Майя - задать вопрос</span></button>
-  <div class="maya-panel" id="maya-panel" role="dialog" aria-modal="false" aria-labelledby="maya-name" hidden>
+  <div class="maya-panel" id="maya-panel" role="dialog" aria-modal="false" aria-label="Чат с Майей" hidden>
     <div class="maya-head"><img src="/maya-avatar-192.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><div class="maya-title"><div class="maya-name" id="maya-name">Майя</div><div class="maya-role">Администратор Palpo</div></div><button class="maya-close" id="maya-close" type="button" aria-label="Закрыть чат">×</button></div>
     <div class="maya-body" id="maya-body">
       <div class="maya-log" id="maya-log" role="log" aria-live="polite" aria-relevant="additions"><p class="maya-msg">Здравствуйте! Я Майя, администратор Palpo. Отвечу на вопросы о форматах массажа, ценах и записи.</p></div>
+      <div class="maya-starters" id="maya-starters">
+        <button type="button" data-maya-starter>Не знаю, какой формат выбрать - поможете?</button>
+        <button type="button" data-maya-starter>Что нужно подготовить к выезду домой?</button>
+        <button type="button" data-maya-starter>Сколько стоит сеанс и есть ли доплаты?</button>
+      </div>
       <p class="maya-status" id="maya-status" role="status" aria-live="polite"></p>
     </div>
     <div class="maya-bottom">
       <p class="maya-note" id="maya-note">Пожалуйста, не пишите в чат медицинские диагнозы и паспортные данные.</p>
       <label class="maya-consent" for="maya-consent"><input type="checkbox" id="maya-consent"><span>Я даю согласие на обработку данных, которые отправлю в чат, в соответствии с <a href="/privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</span></label>
+      <p class="maya-accepted" id="maya-accepted" hidden>Согласие принято · <a href="/privacy.html" target="_blank" rel="noopener">Политика данных</a></p>
       <div class="maya-turnstile" id="maya-turnstile"></div>
       <form class="maya-form" id="maya-form">
         <textarea id="maya-input" rows="1" maxlength="500" placeholder="Ваш вопрос Майе" aria-label="Ваш вопрос Майе" aria-describedby="maya-note"></textarea>

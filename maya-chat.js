@@ -50,7 +50,7 @@
     scrollDown();
   }
   function update() {
-    send.disabled = busy || !consent.checked || !input.value.trim();
+    send.disabled = busy || !input.value.trim();
   }
   function safeTelegram(url) {
     if (typeof url !== 'string') return TG;
@@ -126,7 +126,27 @@
     return scriptPromise;
   }
   var challengeFailed = false;
+  var challengeTimer = null;
+  var CONNECTING = 'Подключаем проверку от ботов...';
+  var CHECK_HINT = 'Отметьте проверку выше, чтобы отправить сообщение';
+  function clearChallengeTimer() {
+    clearTimeout(challengeTimer);
+    challengeTimer = null;
+  }
+  function clearChallengeStatus() {
+    if (status.textContent === CONNECTING || status.textContent === CHECK_HINT ||
+        status.textContent === 'Проверяем, что вы не бот…') status.textContent = '';
+  }
+  function startChallengeTimer() {
+    clearChallengeTimer();
+    if (panel.hidden || token || !consent.checked) return;
+    challengeTimer = setTimeout(function () {
+      challengeTimer = null;
+      if (!token && !panel.hidden && consent.checked && !valid()) status.textContent = CHECK_HINT;
+    }, 3000);
+  }
   function challengeError() {
+    clearChallengeTimer();
     token = '';
     challengeFailed = true;
     if (tokenWaiter) {
@@ -137,6 +157,10 @@
   }
   var rendering = null;
   function prepareTurnstile() {
+    if (!token) {
+      status.textContent = CONNECTING;
+      startChallengeTimer();
+    }
     if (widgetId !== null) return Promise.resolve();
     if (rendering) return rendering;
     rendering = loadTurnstile().then(function () {
@@ -148,6 +172,8 @@
         size: challenge.clientWidth > 0 && challenge.clientWidth < 300 ? 'compact' : 'normal',
         callback: function (value) {
           token = value;
+          clearChallengeTimer();
+          clearChallengeStatus();
           if (tokenWaiter) {
             var w = tokenWaiter;
             tokenWaiter = null;
@@ -165,17 +191,24 @@
       });
       if (widgetId === undefined) widgetId = null;
       if (widgetId === null) throw problem('turnstile_unavailable');
+      if (!panel.hidden) challenge.scrollIntoView({ block: 'nearest' });
+    });
+    rendering.catch(function () {
+      clearChallengeTimer();
+      clearChallengeStatus();
     });
     rendering.then(function () { rendering = null; }, function () { rendering = null; });
     return rendering;
   }
   function resetTurnstile() {
     token = '';
+    clearChallengeTimer();
     if (widgetId !== null && window.turnstile) {
       try { window.turnstile.reset(widgetId); } catch (e) {}
     }
   }
   function removeTurnstile() {
+    clearChallengeTimer();
     if (widgetId !== null && window.turnstile) {
       try { window.turnstile.remove(widgetId); } catch (e) {}
     }
@@ -275,7 +308,9 @@
         }
       }).then(function (data) {
         if (!data || typeof data.job_id !== 'string') throw problem('invalid_response');
-        return { session: s, data: data };
+        var ts = Date.now();
+        storeJob({ job_id: data.job_id, text: text, ts: ts });
+        return { session: s, data: data, ts: ts };
       }).catch(function (e) {
         if (expired(e)) {
           save(null);
@@ -285,25 +320,75 @@
       });
     });
   }
+  var JOB_KEY = 'palpo_maya_web_job';
+  function storeJob(job) {
+    try {
+      if (job) sessionStorage.setItem(JOB_KEY, JSON.stringify(job));
+      else sessionStorage.removeItem(JOB_KEY);
+    } catch (e) {}
+  }
+  var starters = el('starters');
+  var acceptedConsent = el('accepted');
+  function markStarted() {
+    if (starters) { starters.remove(); starters = null; }
+    if (consent.checked) {
+      el('note').hidden = true;
+      consent.closest('.maya-consent').hidden = true;
+      acceptedConsent.hidden = false;
+    }
+  }
+
   function poll(job) {
-    var deadline = Date.now() + 45000;
+    var started = typeof job.ts === 'number' ? job.ts : Date.now();
+    var elapsed = Math.max(0, Date.now() - started);
+    // A restored job gets at least one immediate status check.
+    var deadline = Date.now() + Math.max(job.restored ? 3000 : 0, 45000 - elapsed);
     var failures = 0;
     status.textContent = 'Майя печатает ответ…';
+    if (elapsed >= 22000) status.textContent = 'Ответ чуть задерживается - ещё несколько секунд, или можно перейти в Telegram';
+    else if (elapsed >= 10000) status.textContent = 'Уточняю детали - ещё пару секунд...';
     scrollDown();
-    return new Promise(function (resolve, reject) {
+    return new Promise(function (resolvePromise, rejectPromise) {
+      var finished = false, progress10 = null, progress22 = null, pollTimer = null;
+      function finish() {
+        finished = true;
+        clearTimeout(progress10);
+        clearTimeout(progress22);
+        clearTimeout(pollTimer);
+        storeJob(null);
+      }
+      function resolve(value) {
+        if (finished) return;
+        finish();
+        resolvePromise(value);
+      }
+      function reject(e) {
+        if (finished) return;
+        finish();
+        rejectPromise(e);
+      }
+      if (elapsed < 10000) progress10 = setTimeout(function () {
+        if (!finished) status.textContent = 'Уточняю детали - ещё пару секунд...';
+      }, 10000 - elapsed);
+      if (elapsed < 22000) progress22 = setTimeout(function () {
+        if (!finished) status.textContent = 'Ответ чуть задерживается - ещё несколько секунд, или можно перейти в Telegram';
+      }, 22000 - elapsed);
       function next(ms) {
+        if (finished) return;
         var remaining = deadline - Date.now();
         if (remaining <= 0) { reject(problem('timed_out')); return; }
         var delay = typeof ms === 'number' && ms >= 1000 && ms <= 10000 ? ms : 2500;
-        setTimeout(check, Math.min(delay, remaining));
+        pollTimer = setTimeout(check, Math.min(delay, remaining));
       }
       function check() {
+        if (finished) return;
         var remaining = deadline - Date.now();
         if (remaining <= 0) { reject(problem('timed_out')); return; }
         var query = '?session_id=' + encodeURIComponent(job.session.session_id) +
           '&job_id=' + encodeURIComponent(job.data.job_id);
         request('/api/web-chat/status' + query, { session: job.session }, Math.min(10000, remaining))
           .then(function (data) {
+            if (finished) return;
             failures = 0;
             if (data.status === 'done') {
               var reply = typeof data.reply === 'string' && data.reply ? data.reply : data.reply_text;
@@ -319,6 +404,7 @@
               reject(problem('invalid_response'));
             }
           }).catch(function (e) {
+            if (finished) return;
             if (expired(e)) { save(null); reject(problem('invalid_session')); return; }
             if ((e.code === 'network' || e.code === 'timed_out' || e.status >= 500) &&
                 e.code !== 'web_chat_disabled' && failures < 2 && Date.now() < deadline) {
@@ -329,7 +415,8 @@
             reject(e);
           });
       }
-      next(job.data.poll_ms);
+      if (job.restored) pollTimer = setTimeout(check, 0);
+      else next(job.data.poll_ms);
     });
   }
 
@@ -350,8 +437,10 @@
     var accepted = false;
     postMessage(text).then(function (job) {
       accepted = true;
-      lastSent = Date.now();
+      lastSent = job.ts;
       add(text, 'user');
+      log.lastElementChild.setAttribute('data-job-id', job.data.job_id);
+      markStarted();
       if (input.value.trim() === text) { input.value = ''; resizeInput(); }
       return poll(job);
     }).then(function (reply) {
@@ -386,6 +475,8 @@
       if (!valid()) prepareTurnstile().catch(function (e) { status.textContent = explain(e); });
     } else {
       save(null);
+      clearChallengeTimer();
+      clearChallengeStatus();
       if (tokenWaiter) {
         var w = tokenWaiter;
         tokenWaiter = null;
@@ -440,43 +531,6 @@
       var available = window.innerHeight - bottom - topLimit;
       var desired = Math.min(680, available);
       panel.style.height = Math.max(180, desired) + 'px';
-      if (mobile.matches) {
-        // On a phone, keep the open conversation clear of visible contact controls.
-        var pr = panel.getBoundingClientRect();
-        var hit = list.some(function (r) { return overlap(pr, r, 6); });
-        if (hit) {
-          var baseBottom = window.innerHeight - bottom;
-          var candidates = [];
-          list.forEach(function (r) {
-            candidates.push({ top: topLimit, bottom: Math.min(baseBottom, r.top - 10) });
-            candidates.push({ top: Math.max(topLimit, r.bottom + 10), bottom: baseBottom });
-          });
-          // Also consider every interval between contact controls.
-          var edges = list.slice().sort(function (a, b) { return a.top - b.top; });
-          edges.forEach(function (a) {
-            edges.forEach(function (b) {
-              if (b.top > a.bottom) candidates.push({
-                top: Math.max(topLimit, a.bottom + 10),
-                bottom: Math.min(baseBottom, b.top - 10)
-              });
-            });
-          });
-          var best = null;
-          candidates.forEach(function (c) {
-            var rect = { left: pr.left, right: pr.right, top: c.top, bottom: c.bottom };
-            if (c.bottom - c.top < 300) return;
-            if (list.some(function (r) { return overlap(rect, r, 4); })) return;
-            if (!best || c.bottom - c.top > best.bottom - best.top) best = c;
-          });
-          if (best) {
-            panel.style.height = Math.min(680, best.bottom - best.top) + 'px';
-            root.style.bottom = (window.innerHeight - best.bottom) + 'px';
-          } else {
-            // Keep the page's contact controls accessible by moving the page content.
-            // This is handled when the chat opens; while open, prefer the upper area.
-          }
-        }
-      }
       return;
     }
 
@@ -524,35 +578,12 @@
     root.classList.add('maya-open');
     if (frame) { cancelAnimationFrame(frame); frame = 0; }
     runLayout();
-    if (mobile.matches) {
-      var pr = panel.getBoundingClientRect();
-      var comfortable = Math.min(520, window.innerHeight - 240);
-      if (pr.height < comfortable || contacts().some(function (r) { return overlap(pr, r, 4); })) {
-        // Move in-page contact controls out from under the chat when no free area is large enough.
-        var start = window.scrollY;
-        var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        var found = false;
-        for (var step = 40; step <= window.innerHeight * 2 && !found; step += 40) {
-          var options = [start + step, start - step];
-          for (var j = 0; j < options.length; j++) {
-            var y = options[j];
-            if (y < 0 || y > max) continue;
-            window.scrollTo({ top: y, behavior: 'instant' });
-            runLayout();
-            pr = panel.getBoundingClientRect();
-            if (pr.height >= comfortable && !contacts().some(function (r) { return overlap(pr, r, 4); })) { found = true; break; }
-          }
-        }
-        if (!found) {
-          window.scrollTo({ top: start, behavior: 'instant' });
-          runLayout();
-        }
-      }
-    }
     close.focus({ preventScroll: true });
     if (consent.checked && !valid()) prepareTurnstile().catch(function (e) { status.textContent = explain(e); });
   }
   function closePanel() {
+    clearChallengeTimer();
+    clearChallengeStatus();
     panel.hidden = true;
     launch.hidden = false;
     launch.setAttribute('aria-expanded', 'false');
@@ -574,7 +605,69 @@
   }
   if (sticky) sticky.addEventListener('transitionend', schedule);
   if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.body);
+  if (starters) {
+    starters.addEventListener('click', function (e) {
+      var button = e.target.closest('button[data-maya-starter]');
+      if (!button || !starters || !starters.contains(button)) return;
+      input.value = button.textContent.trim();
+      resizeInput();
+      update();
+      input.focus({ preventScroll: true });
+    });
+  }
+
+  function restoreJob() {
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(JOB_KEY) || 'null'); } catch (e) {}
+    if (!saved) { storeJob(null); return; }
+    var age = Date.now() - saved.ts;
+    if (!valid() || typeof saved.job_id !== 'string' || !saved.job_id ||
+        typeof saved.text !== 'string' || typeof saved.ts !== 'number' ||
+        age < 0 || age >= 60000 || saved.job_id.split('.')[0] !== session.session_id) {
+      storeJob(null);
+      return;
+    }
+    // This pending message was accepted only after the visitor gave consent.
+    consent.checked = true;
+    var shown = false;
+    var messages = log.querySelectorAll('.maya-user');
+    for (var i = 0; i < messages.length; i++) {
+      if (messages[i].getAttribute('data-job-id') === saved.job_id) shown = true;
+    }
+    if (!shown) {
+      add(saved.text, 'user');
+      log.lastElementChild.setAttribute('data-job-id', saved.job_id);
+    }
+    markStarted();
+    busy = true;
+    lastSent = saved.ts;
+    panel.hidden = false;
+    launch.hidden = true;
+    launch.setAttribute('aria-expanded', 'true');
+    root.classList.add('maya-open');
+    update();
+    runLayout();
+    poll({
+      session: session,
+      data: { job_id: saved.job_id, poll_ms: 2500 },
+      ts: saved.ts,
+      restored: true
+    }).then(function (reply) {
+      status.textContent = '';
+      add(reply, 'assistant');
+    }).catch(function (e) {
+      status.textContent = '';
+      telegram.href = safeTelegram(e && e.telegram);
+      add(explain(e), 'notice');
+    }).finally(function () {
+      busy = false;
+      update();
+      schedule();
+    });
+  }
+
   root.hidden = false;
   update();
   runLayout();
+  restoreJob();
 })();

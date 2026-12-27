@@ -55,3 +55,9 @@
 #maya-chat .maya-compact .maya-head{position:sticky;top:0;z-index:1}
 #maya-chat .maya-compact .maya-body{flex:none;min-height:110px;max-height:240px}
 #maya-chat .maya-compact .maya-bottom{max-height:none;overflow:visible}
+
+#maya-chat .maya-starters{display:grid;gap:6px;margin-top:10px}
+#maya-chat .maya-starters button{display:block;width:100%;padding:8px 12px;border:1px solid #E6D9C0;border-radius:12px;background:#FBF9F5;color:#6B5E40;font-size:.84rem;font-weight:400;line-height:1.35;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+#maya-chat .maya-starters button:hover{background:#F5EEE3;border-color:#C8B595}
+#maya-chat .maya-accepted{font-size:.76rem;line-height:1.4;color:#6B5E40;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#maya-chat .maya-starters button{transition:none}}
