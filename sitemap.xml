@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://palpo.org/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://palpo.org/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://palpo.org/en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palpo.org/"/>
@@ -20,6 +20,10 @@
     <image:image><image:loc>https://palpo.org/sprosili-chto-podarit-hochu-massazh-i-tishinu-palpo.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/moi-itogi-2026-na-massazh-celikom-palpo.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/novogodnego-nastroeniya-net-massazh-do-3-yanvarya-palpo.png</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/pyat-dney-otdyhal-na-divane-spina-vagony-massazh-palpo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/tri-dnya-vezhlivo-ulybalsya-rodstvennikam-chelyust-massazh-palpo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/s-yanvarya-obeshchal-novuyu-zhizn-doiti-do-massazha-bez-hrusta-palpo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palpo.org/otkryl-rabochiy-chat-posle-prazdnikov-plechi-k-usham-massazh-palpo.jpg</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/telo-pnk-0127-v-pyatnicu-vse-dodelayu.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/telo-pnk-0128-eshche-paru-pisem-i-otlozhu.png</image:loc></image:image>
     <image:image><image:loc>https://palpo.org/telo-pnk-0129-teplyy-vyhodnoy-nachinaetsya-so-stop.png</image:loc></image:image>
